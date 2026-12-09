@@ -17,7 +17,7 @@
         "import": "./dist/style.css",
         "require": "./dist/style.css"
     },
-    "version": "0.7.9",
+    "version": "0.7.10",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/e-xode/vui.git"
