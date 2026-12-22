@@ -19,7 +19,7 @@ further: another skill here needs its own decision.
 | `test` | `npm run test:unit` |
 | `lint` | `npm run lint` (no `--fix` — already non-destructive; `lint:fix` is the separate rewriting variant) |
 | `build` | `npm run build` (static docs + component bundle, no server-side runtime) |
-| `server` | vps671607 |
+| `server` | vps695195 |
 | `container` | `e-xode.vui` (port 3001, nginx serving static `dist/`, behind `e-xode.proxy`) |
 | `deploy` | `sudo /home/e-xode.vui/deploy.sh` (symlink → `e-xode/ops`) — run by ops, never by the project agent |
 | `smoke` | `curl -sf https://vui.e-xode.net/` → 200 |
