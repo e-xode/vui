@@ -17,7 +17,7 @@
         "import": "./dist/style.css",
         "require": "./dist/style.css"
     },
-    "version": "0.7.12",
+    "version": "0.7.13",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/e-xode/vui.git"
@@ -46,7 +46,7 @@
     },
     "dependencies": {
         "@fortawesome/fontawesome-free": "6.7.2",
-        "dayjs": "1.11.21",
+        "dayjs": "1.11.23",
         "highlight.js": "11.11.1",
         "mitt": "3.0.1",
         "sass": "^1.85.0",
