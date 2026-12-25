@@ -23,7 +23,7 @@ further: another skill here needs its own decision.
 | `container` | `e-xode.vui` (port 3001, nginx serving static `dist/`, behind `e-xode.proxy`) |
 | `deploy` | `sudo /home/e-xode.vui/deploy.sh` (symlink → `e-xode/ops`) — run by ops, never by the project agent |
 | `smoke` | `curl -sf https://vui.e-xode.net/` → 200 |
-| `rollback` | ⚠️ no direct lever — `deploy.sh` runs `docker pull …:latest`, unpinned. Reverting means rebuilding an older commit through CI. See `e-xode/ops#10`. |
+| `rollback` | `deploy.sh X.Y.Z` rolls out that release's image; run by ops, on the owner's decision. It does not undo a data or config change. |
 
 🚨 **This is one of the 3 PUBLIC fleet repos** (branch protection: 1 review, `enforce_admins:
 false`) — GitHub forbids approving your own PR, so a PR opened by the same account that must
