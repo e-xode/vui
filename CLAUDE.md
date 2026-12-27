@@ -1,75 +1,38 @@
-# CLAUDE.md
+# CLAUDE.md — VUI
 
-This repo carries almost no Claude Code configuration. The block below exists as the interface
-read by fleet-wide dependency/security campaigns driven from `e-xode/ops`
-(`e-xode/ops#9`) — it is not project documentation and must not be expanded into one.
+> Open source (MIT) Vue 3 component library, published on npm as `@e-xode/vui`, with its documentation site.
 
-One deliberate exception, taken on 2026-09-20: the `governance` skill was added so that
-the fleet's `SessionStart` audit hook has an `audit.py` to run here, like every other fleet
-repository. The reason and its limits are recorded in
-`.claude/skills/governance/references/projet-vui.md`. A second skill, `skill-creator`, was
-added on 2026-11-03 (every fleet project follows the same governance model). It does not widen
-further: another skill here needs its own decision.
+## Stack
 
-## Fleet verification contract
+Vue 3, vue-i18n, Vite, Vitest, SCSS. `package.json` is authoritative for versions; CI runs on Node 26.
 
-| Key | Value |
+## Commands
+
+| Task | Command |
 | --- | --- |
-| `install` | `npm ci` |
-| `test` | `npm run test:unit` |
-| `lint` | `npm run lint` (no `--fix` — already non-destructive; `lint:fix` is the separate rewriting variant) |
-| `build` | `npm run build` (static docs + component bundle, no server-side runtime) |
-| `server` | vps695195 |
-| `container` | `e-xode.vui` (port 3001, nginx serving static `dist/`, behind `e-xode.proxy`) |
-| `deploy` | `sudo /home/e-xode.vui/deploy.sh` (symlink → `e-xode/ops`) — run by ops, never by the project agent |
-| `smoke` | `curl -sf https://vui.e-xode.net/` → 200 |
-| `rollback` | `deploy.sh X.Y.Z` rolls out that release's image; run by ops, on the owner's decision. It does not undo a data or config change. |
+| Install | `npm ci` |
+| Develop the documentation site (port 3001) | `npm run dev` |
+| Lint | `npm run lint` (`npm run lint:fix` rewrites files) |
+| Test | `npm run test:unit` |
+| Build the library and the documentation | `npm run build` |
 
-🚨 **This is one of the 3 PUBLIC fleet repos** (branch protection: 1 review, `enforce_admins:
-false`) — GitHub forbids approving your own PR, so a PR opened by the same account that must
-merge it is unmergeable except via `gh pr merge --admin`.
+Lint, test and build all run on every pull request.
 
-🚨 **`docker-build.yml` fires on a `v*` tag push** (as of 2026-08-09; previously it fired on every
-push to `master`, the one fleet outlier — now aligned with `vue-ssr`/`www`/`bunny-shop`). Merging
-to `master` alone builds **no** image; a release tag is required first — see the Git section below.
-(`npm-publish.yml`, which publishes the `@e-xode/vui` npm package, is a *different* lifecycle — it
-only fires on a GitHub Release being created, and is orthogonal to the deployed Docker image.)
+## Layout
 
-🚨 **`audit.yml` is not a merge gate** — it judges the repo's state, not the diff, and goes red
-with no commit at all. Never add it to `required_status_checks`.
+- `src/components/<html|layout|ui>/<name>/`: one folder per component, with `<name>.vue`, its props in
+  `<name>.constant.mjs`, its tests in `spec/` and its texts in `translate/`.
+- `src/components.json`: the component registry. A component missing from it is not registered by the plugin.
+- `src/composables/`: shared behaviour. `src/scss/`: shared mixins and variables.
+- `src/doc/`: the documentation site, with one page per component.
 
-## Skills index
+## Code rules
 
-The harness lists every skill's name and description each turn — that listing is the index, so
-it is not duplicated here. This section carries only what the listing cannot: the skills
-withheld from it. Nothing is withheld here.
-
-## Git
-
-- No commit, push, tag or history rewrite on your own initiative. They are allowed when the user asks for
-  them in the current turn, or after you asked and they agreed.
-- A change lands through a PR (worktree, never the session clone): `~/workspace/e-xode.ops/infra/fleet-pr.e-xode.dev.sh`;
-  the clone stays on the default branch at origin (0 0), never switch branches or tags there.
-- No `Co-authored-by`/`Co-Authored-By` trailer or any AI/assistant mention on any commit, ever —
-  commit author is always the user's own git account.
-- Release workflow: create a `release/vX.Y.Z` branch (in a worktree), merge it into `master` via the PR route above (1 approving
-  review required, `gh pr merge --admin` for self-merge), THEN tag `vX.Y.Z` on `master` — never tag
-  an unmerged release branch. The tag push triggers `docker-build.yml`'s image build (as of
-  2026-08-09; previously it rebuilt on every push to `master`). Note the `v` prefix: past tags here
-  were bare semver (`0.7.4`), which the new trigger will **not** match. The chain then stops at a green
-  pipeline and a hand-off to the ops session: the project agent never deploys or uses SSH to a host
-  (`e-xode.ops` → `.claude/reference/release-handoff.md`); the npm publication gate is unchanged.
-- Clone alignment (2026-11-03): a release, tag, deploy or campaign runs in a throw-away `git worktree` on
-  the dev server (`git worktree add ~/worktrees/vui-<op> origin/master`), never in the clone a session has
-  open; no local-only commit survives the operation (pushed, or PR merged, before it is declared done). At
-  the end, `git fetch` then `git pull --ff-only` in the session clone if it is clean and on `master`,
-  otherwise leave it and say why. Report `git rev-list --left-right --count origin/master...HEAD` (expect `0 0`).
-
-## Agent workflow
-
-Model routing and context delegation: `.claude/rules/model-routing.md`.
-
-- **Every incoming request is tracked** — a new request arriving while another is in progress is
-  never silently dropped or serialised behind it; if it modifies a different file than the
-  in-progress work, run it in parallel — if it modifies the same file, queue it until the
-  in-progress work finishes.
+- Follow the existing components: Options API, shared behaviour through the mixins of `src/composables/`.
+- 4-space indentation, single quotes, no semicolons, no trailing commas. ESLint enforces them.
+- Declare every prop with its type, and every emitted event in `emits`.
+- Put component texts in `translate/en.json` and `translate/fr.json`, never in the template.
+- Reuse the variables and mixins of `src/scss/` before adding a value.
+- A new or changed component comes with its tests and its documentation page.
+- Props, events, slots and CSS class names are the public API: report any breaking change.
+- Never commit a credential, a token, or a private host name or address.
