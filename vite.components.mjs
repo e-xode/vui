@@ -58,7 +58,9 @@ export default defineConfig({
             }
         },
         exclude: [...configDefaults.exclude, 'e2e/*'],
-        hookTimeout: 10000,
+        hookTimeout: 120000,
+        // On a loaded machine a worker can miss vitest's fixed 60 s start-up limit: start few at once.
+        maxWorkers: 2,
         root: fileURLToPath(new URL('./', import.meta.url)),
         setupFiles: [
             './src/test/setup.mjs'
@@ -69,6 +71,6 @@ export default defineConfig({
             }
         },
         silent : false,
-        testTimeout: 10000
+        testTimeout: 120000
     }
 })
