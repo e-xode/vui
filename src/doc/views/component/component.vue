@@ -42,10 +42,10 @@ export default {
                     label: $t('page.component.nav.start'),
                     name: 'ViewStart'
                 },
-                {
+                ...(component ? [{
                     label: component.label,
                     name: component.name
-                }
+                }] : [])
             ]"
             :value="component"
             @update:model-value="onRoute"

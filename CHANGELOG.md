@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.17
+
+- The documentation site answers 200 on every page, component pages included, and 404 only for addresses that do not exist.
+- The component list page no longer raises a rendering error.
+
 ## 0.7.16
 
 - The test suite takes longer instead of failing on a heavily loaded machine. No change to the library.

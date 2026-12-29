@@ -8,7 +8,7 @@ const history = createWebHistory(import.meta.env.BASE_URL)
 const childrens = []
 
 for (const path in modules) {
-    const component = jsonComponents.find(({ doc }) => doc.path === path)
+    const component = jsonComponents.find(({ doc }) => path.endsWith(doc.path))
     if (component) {
         childrens.push({
             component: modules[path],
