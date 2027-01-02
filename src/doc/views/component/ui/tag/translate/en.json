@@ -6,5 +6,9 @@
     "page.component.tag.doc.prop.icon": "Class name of the icon to prepend",
     "page.component.tag.doc.prop.text": "Text content of the tag",
     "page.component.tag.doc.prop.layout": "Layout of the tag",
-    "page.component.card.doc.slot.default": "Default type slot"
+    "page.component.tag.doc.slot.default": "Default slot content",
+    "page.component.tag.default": "Default type tag",
+    "page.component.tag.error": "Error type tag",
+    "page.component.tag.success": "Success type tag",
+    "page.component.tag.warning": "Warning type tag"
 }

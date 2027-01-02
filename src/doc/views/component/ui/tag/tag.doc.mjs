@@ -19,7 +19,7 @@ export default {
                 <vui-tag
                     icon="fa-solid fa-tag"
                     text="Error type tag"
-                    type="error"
+                    layout="error"
                 />
             `,
             props: {
@@ -34,7 +34,7 @@ export default {
                 <vui-tag
                     icon="fa-solid fa-tag"
                     text="Success type tag"
-                    type="success"
+                    layout="success"
                 />
             `,
             props: {
@@ -49,7 +49,7 @@ export default {
                 <vui-tag
                     icon="fa-solid fa-tag"
                     text="Warning type tag"
-                    type="warning"
+                    layout="warning"
                 />
             `,
             props: {
@@ -80,7 +80,7 @@ export default {
     slots: [
         {
             name: 'default',
-            text: 'page.component.card.doc.slot.default'
+            text: 'page.component.tag.doc.slot.default'
         }
     ]
 }

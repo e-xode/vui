@@ -71,7 +71,7 @@ export default {
         {
             tag: 'size',
             type: 'Number',
-            text: 'page.component.pager.doc.prop.loading'
+            text: 'page.component.pager.doc.prop.size'
         },
         {
             tag: 'value',

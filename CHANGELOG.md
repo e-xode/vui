@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.18
+
+- The documentation pages of the alert, loader, page and tag components show their texts instead of translation keys.
+- Corrected the descriptions of the pager `size`, nav `loading` and page `layout` properties, and the tag (`layout`, not `type`) and loader (self-closing) code samples.
+
 ## 0.7.17
 
 - The documentation site answers 200 on every page, component pages included, and 404 only for addresses that do not exist.
