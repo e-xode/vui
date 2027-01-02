@@ -4,6 +4,7 @@
 
 - The documentation pages of the alert, loader, page and tag components show their texts instead of translation keys.
 - Corrected the descriptions of the pager `size`, nav `loading` and page `layout` properties, and the tag (`layout`, not `type`) and loader (self-closing) code samples.
+- Development tooling: ESLint 10. Nothing changes for users of the library.
 
 ## 0.7.17
 
