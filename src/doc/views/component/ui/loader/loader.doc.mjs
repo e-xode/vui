@@ -10,7 +10,7 @@ export default {
             markup: `
                 <vui-loader
                     text="It's loading..."
-                >
+                />
             `,
             props: {
                 text: 'It\'s loading...'
@@ -21,7 +21,7 @@ export default {
                 <vui-loader
                     layout="success"
                     text="It's loading..."
-                >
+                />
             `,
             props: {
                 layout: 'success',
@@ -33,7 +33,7 @@ export default {
                 <vui-loader
                     layout="error"
                     text="It's loading..."
-                >
+                />
             `,
             props: {
                 layout: 'error',
@@ -46,7 +46,7 @@ export default {
                     flat
                     layout="warning"
                     text="It's loading..."
-                >
+                />
             `,
             props: {
                 flat: true,
@@ -59,17 +59,17 @@ export default {
         {
             tag: 'icon',
             type: 'String',
-            text: 'page.component.list.doc.prop.icon'
+            text: 'page.component.loader.doc.prop.icon'
         },
         {
             tag: 'layout',
             type: 'String',
-            text: 'page.component.list.doc.prop.layout'
+            text: 'page.component.loader.doc.prop.layout'
         },
         {
             tag: 'text',
             type: 'String',
-            text: 'page.component.list.doc.prop.text'
+            text: 'page.component.loader.doc.prop.text'
         }
     ],
     slots: [

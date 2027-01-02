@@ -26,8 +26,7 @@ export default {
                 ],
                 itemLabel: 'label',
                 itemValue: 'value'
-            },
-            title: 'page.component.nav.text-1'
+            }
         },
         {
             markup: `
@@ -62,8 +61,7 @@ export default {
                 ],
                 itemLabel: 'label',
                 itemValue: 'value'
-            },
-            title: 'page.component.nav.text-2'
+            }
         }
     ],
     props: [
