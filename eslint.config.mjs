@@ -20,6 +20,9 @@ export default [
             'comma-dangle': ['error', 'never'],
             'indent': ['error', 4, { 'SwitchCase': 1 }],
             'no-console': ['error'],
+            // Checks that eslint:recommended relaxed after ESLint 8, kept at their former strictness.
+            'no-constant-condition': ['error', { 'checkLoops': 'all' }],
+            'no-inner-declarations': ['error', 'functions', { 'blockScopedFunctions': 'disallow' }],
             'quotes': ['error', 'single'],
             'semi': ['error', 'never'],
             'vue/attributes-order': ['error'],
